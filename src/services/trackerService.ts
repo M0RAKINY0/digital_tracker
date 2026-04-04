@@ -1,7 +1,7 @@
 import express from 'express'
 import { prisma } from '../lib/prisma'
 import { trackerSchema } from '../schema/tracker'
-import { PrismaClient } from '../generated/prisma/client'
+import { Mood, PrismaClient } from '../generated/prisma/client'
 
 
 type CreateTrackerInput = {
@@ -29,6 +29,18 @@ type GetAllTrackersInput = {
 type GetTrackerByDateInput = {
     userId: string;
     date: Date;
+};
+type GetTrackerByMoodInput = {
+    userId: string;
+    mood: string;
+};
+type GetTrackerByReflectionInput = {
+    userId: string;
+    reflection: string;
+};
+type GetTrackerByEntryDateInput = {
+    userId: string;
+    entryDate: Date;
 };
 export const createTrackerService = async (data: CreateTrackerInput) => {
     const { error, value  } =trackerSchema.validate({mood: data.mood, reflection: data.reflection, entryDate: data.entryDate });
@@ -65,4 +77,45 @@ export const deleteTracker = async (data: DeleteTrackerInput) => {
         where: {id: data.id},
     });
     return deletedEntry;
+}
+export const getTracker = async (data: GetTrackerInput) => {
+    const entry = await prisma.journalEntry.findUnique({
+        where: {id: data.id},
+    })
+    return entry;
+}
+
+export const getAllTrackers = async (data: GetAllTrackersInput) => {
+    const entries = await prisma.journalEntry.findMany({
+        where: {userId: data.userId},
+    })
+    return entries;
+}
+
+export const getTrackerByDate = async (data: GetTrackerByDateInput) => {
+    const entry = await prisma.journalEntry.findFirst({
+        where: {userId: data.userId, entryDate: data.date},
+    });
+    return entry;
+}
+
+export const getTrackerByMood = async (data: GetTrackerByMoodInput) => {
+    const entries = await prisma.journalEntry.findMany({
+        where: {userId: data.userId, mood: data.mood as Mood},
+    });
+    return entries;
+}
+
+export const getTrackerByReflection = async (data: GetTrackerByReflectionInput) => {
+    const entries = await prisma.journalEntry.findMany({
+        where: {userId: data.userId, reflection: data.reflection},
+    });
+    return entries;
+}
+
+export const getTrackerByEntryDate = async (data: GetTrackerByEntryDateInput) => {
+    const entries = await prisma.journalEntry.findMany({
+        where: {userId: data.userId, entryDate: data.entryDate},
+    });
+    return entries;
 }
