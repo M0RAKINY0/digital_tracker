@@ -4,41 +4,41 @@ import { trackerSchema } from '../schema/tracker'
 import { Mood, PrismaClient } from '../generated/prisma/client'
 
 
-type CreateTrackerInput = {
+ export type CreateTrackerInput = {
     userId: string;
     mood: string;
     reflection: string;
     entryDate: Date;
 };
 
-type UpdateTrackerInput = {
+export type UpdateTrackerInput = {
     id: string;
     mood: string;
     reflection: string;
     entryDate: Date;
 };
-type DeleteTrackerInput = {
+export type DeleteTrackerInput = {
     id: string;
 };
-type GetTrackerInput = {
+export type GetTrackerInput = {
     id: string;
 };
-type GetAllTrackersInput = {
+export type GetAllTrackersInput = {
     userId: string;
 };
-type GetTrackerByDateInput = {
+export type GetTrackerByDateInput = {
     userId: string;
     date: Date;
 };
-type GetTrackerByMoodInput = {
+export type GetTrackerByMoodInput = {
     userId: string;
     mood: string;
 };
-type GetTrackerByReflectionInput = {
+export type GetTrackerByReflectionInput = {
     userId: string;
     reflection: string;
 };
-type GetTrackerByEntryDateInput = {
+export type GetTrackerByEntryDateInput = {
     userId: string;
     entryDate: Date;
 };
